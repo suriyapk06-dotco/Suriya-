@@ -1,123 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KLNCE Login</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
 
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial, Helvetica, sans-serif;
-}
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
 
-body{
-    height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    background:linear-gradient(135deg,#0f4c81,#1e88e5);
-}
+        .login-box {
+            background: #fff;
+            padding: 30px;
+            width: 320px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
 
-.container{
-    width:360px;
-    background:#fff;
-    padding:35px;
-    border-radius:15px;
-    box-shadow:0 10px 25px rgba(0,0,0,.3);
-    text-align:center;
-}
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
 
-.logo{
-    width:120px;
-    height:120px;
-    object-fit:contain;
-    margin-bottom:15px;
-}
+        label {
+            display: block;
+            margin-top: 12px;
+            margin-bottom: 5px;
+        }
 
-h2{
-    color:#0f4c81;
-    margin-bottom:25px;
-}
+        input {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+        }
 
-.input-box{
-    margin-bottom:18px;
-    text-align:left;
-}
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 20px;
+            background: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
 
-.input-box label{
-    display:block;
-    margin-bottom:6px;
-    font-weight:bold;
-    color:#333;
-}
-
-.input-box input{
-    width:100%;
-    padding:12px;
-    border:1px solid #bbb;
-    border-radius:8px;
-    font-size:15px;
-}
-
-.input-box input:focus{
-    outline:none;
-    border-color:#1976d2;
-}
-
-button{
-    width:100%;
-    padding:12px;
-    background:#0f4c81;
-    color:white;
-    border:none;
-    border-radius:8px;
-    font-size:16px;
-    cursor:pointer;
-    transition:.3s;
-}
-
-button:hover{
-    background:#1565c0;
-}
-
-.footer{
-    margin-top:18px;
-    font-size:13px;
-    color:#666;
-}
-</style>
-
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
 </head>
 <body>
 
-<div class="container">
+<div class="login-box">
+    <h2>Login</h2>
 
-    <!-- Replace src with your KLNCE logo file -->
-    <img src="KLNColorlogo.jpg" alt="KLNCE Logo" class="logo">
+    <form>
+        <label for="INPUT1">Username</label>
+        <input
+            type="text"
+            id="INPUT1"
+            name="INPUT1"
+            placeholder="Enter Username"
+            required
+        >
 
-    <h2>KLN College of Engineering</h2>
-
-    <form action="#">
-        <div class="input-box">
-            <label>User ID</label>
-            <input type="text" placeholder="Enter User ID" required>
-        </div>
-
-        <div class="input-box">
-            <label>Password</label>
-            <input type="password" placeholder="Enter Password" required>
-        </div>
+        <label for="INPUT2">Password</label>
+        <input
+            type="password"
+            id="INPUT2"
+            name="INPUT2"
+            placeholder="Enter Password"
+            required
+        >
 
         <button type="submit">Login</button>
     </form>
-
-    <div class="footer">
-        © 2026 KLN College of Engineering
-    </div>
-
 </div>
 
 </body>
