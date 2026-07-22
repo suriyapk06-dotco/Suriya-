@@ -1,90 +1,219 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Page</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animated Login</title>
 
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: Arial, sans-serif;
-            background: #f2f2f2;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-        }
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
-        .login-box {
-            background: #fff;
-            padding: 30px;
-            width: 320px;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.2);
-        }
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
 
-        h2 {
-            text-align: center;
-            margin-bottom: 20px;
-        }
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    overflow:hidden;
+    background:linear-gradient(-45deg,#00DBDE,#FC00FF,#4facfe,#00f2fe);
+    background-size:400% 400%;
+    animation:bgMove 12s ease infinite;
+}
 
-        label {
-            display: block;
-            margin-top: 12px;
-            margin-bottom: 5px;
-        }
+/* Animated Background */
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
 
-        input {
-            width: 100%;
-            padding: 10px;
-            box-sizing: border-box;
-        }
+/* Floating Circles */
+.circle{
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,.15);
+    animation:float 10s linear infinite;
+}
 
-        button {
-            width: 100%;
-            padding: 10px;
-            margin-top: 20px;
-            background: #007BFF;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 16px;
-        }
+.circle:nth-child(1){
+    width:180px;
+    height:180px;
+    left:5%;
+    top:10%;
+}
 
-        button:hover {
-            background: #0056b3;
-        }
-    </style>
+.circle:nth-child(2){
+    width:250px;
+    height:250px;
+    right:8%;
+    bottom:8%;
+    animation-duration:14s;
+}
+
+.circle:nth-child(3){
+    width:120px;
+    height:120px;
+    left:70%;
+    top:15%;
+    animation-duration:8s;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0) rotate(0deg);
+    }
+    50%{
+        transform:translateY(-30px) rotate(180deg);
+    }
+    100%{
+        transform:translateY(0) rotate(360deg);
+    }
+}
+
+/* Login Card */
+
+.login-box{
+    position:relative;
+    width:360px;
+    padding:40px;
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.25);
+    border-radius:25px;
+    box-shadow:0 15px 35px rgba(0,0,0,.35);
+    animation:zoom 1.2s ease;
+}
+
+@keyframes zoom{
+    from{
+        opacity:0;
+        transform:scale(.7);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+.login-box h2{
+    text-align:center;
+    color:#fff;
+    margin-bottom:25px;
+    font-size:32px;
+    letter-spacing:1px;
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{
+        text-shadow:0 0 8px #fff;
+    }
+    to{
+        text-shadow:0 0 20px #00F5FF,
+                     0 0 35px #FF00EA;
+    }
+}
+
+.input-box{
+    position:relative;
+    margin-bottom:25px;
+}
+
+.input-box input{
+    width:100%;
+    padding:15px;
+    border:none;
+    outline:none;
+    border-radius:50px;
+    background:rgba(255,255,255,.2);
+    color:#fff;
+    font-size:16px;
+    transition:.4s;
+}
+
+.input-box input::placeholder{
+    color:#eee;
+}
+
+.input-box input:focus{
+    background:rgba(255,255,255,.35);
+    transform:scale(1.03);
+    box-shadow:0 0 15px #00F5FF;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(90deg,#00F5FF,#FF00EA);
+    color:#fff;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.4s;
+}
+
+button:hover{
+    transform:translateY(-4px) scale(1.05);
+    box-shadow:0 0 25px #00F5FF,
+               0 0 40px #FF00EA;
+}
+
+.footer{
+    text-align:center;
+    color:#fff;
+    margin-top:20px;
+    font-size:14px;
+}
+
+.footer a{
+    color:#fff;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.footer a:hover{
+    color:#00F5FF;
+}
+</style>
 </head>
+
 <body>
 
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+
 <div class="login-box">
-    <h2>Login</h2>
 
-    <form>
-        <label for="Username">Input1</label>
-        <input
-            type="text"
-            id="INPUT1"
-            name="INPUT1"
-            placeholder="Enter Input1"
-            required
-        >
+<h2>✨ Welcome ✨</h2>
 
-        <label for="Password">Input2</label>
-        <input
-            type="text"
-            id="INPUT2"
-            name="INPUT2"
-            placeholder="Enter Input2"
-            required
-        >
+<form>
 
-        <button type="submit">Login</button>
-    </form>
+<div class="input-box">
+<input type="text" id="INPUT1" name="INPUT1" placeholder="👤 Input 1" required>
+</div>
+
+<div class="input-box">
+<input type="text" id="INPUT2" name="INPUT2" placeholder="🔒 Input2" required>
+</div>
+
+<button type="submit">🚀 LOGIN</button>
+
+</form>
+
+<div class="footer">
+<p>Designed with ❤️ using HTML & CSS</p>
+</div>
+
 </div>
 
 </body>
